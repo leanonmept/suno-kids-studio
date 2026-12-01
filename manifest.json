@@ -1,0 +1,33 @@
+{
+  "name": "수노 동요 스튜디오",
+  "short_name": "동요 스튜디오",
+  "description": "수노 가사·스타일 프롬프트·Flow 영상 프롬프트·유튜브 업로드 체크를 한 곳에서 관리하는 동요 제작 보드",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F3",
+  "theme_color": "#E86A45",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
