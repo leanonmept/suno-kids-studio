@@ -299,6 +299,56 @@ input[type=range]{flex:1 1 auto;min-width:0;height:34px;accent-color:var(--accen
 .menu-list button{min-height:48px;border-radius:13px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;text-align:left;padding:0 14px;color:var(--ink)}
 .menu-list button.danger{color:#c94f2a;border-color:#f2c6b5}
 
+/* ---------- 클라우드 동기화 배지 ---------- */
+.topbar-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.sync-badge{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:visible;
+  background:#eaf3ec;color:#37704f;border:1px solid #dbe8de;transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.sync-badge.syncing{background:#fdf3e3;color:#a2661f;border-color:#f1e2c7}
+.sync-badge.offline{background:#f2eee9;color:#8c8071;border-color:#e7dfd4}
+.sync-badge.error{background:#fdeceb;color:#bf4238;border-color:#f5d7d3}
+
+/* ---------- 이번 달 다운로드 ---------- */
+.dlbar{position:relative;display:flex;align-items:center;gap:6px;padding:0 16px 12px}
+.dl-title{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:-.3px;white-space:nowrap}
+.dl-stepper{flex:0 0 auto;display:flex;align-items:center;gap:2px;height:28px;padding:0 3px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+.dl-stepper button{width:24px;height:22px;border:0;border-radius:7px;background:var(--soft);color:var(--ink2);font-size:12px;font-weight:800;line-height:1;display:grid;place-items:center;padding:0}
+.dl-stepper button:active{background:#e9e2d9}
+.dl-stepper button.add{background:var(--accent-soft);color:var(--accent-deep)}
+.dl-count{min-width:44px;text-align:center;font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:0;white-space:nowrap}
+.dl-count b{font-size:12.5px;color:var(--ink);font-weight:800}
+.dl-count .dl-sep{margin:0 1px;color:var(--ink3)}
+.plan-pill{flex:0 0 auto;margin-left:auto;height:28px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:10.5px;font-weight:800;color:var(--ink2);letter-spacing:0;white-space:nowrap}
+.plan-pill.premier{border-color:#e6d9f5;background:#f6f1fd;color:#6a4aa8}
+.suno-btn{
+  flex:0 0 auto;height:28px;padding:0 10px;border-radius:9px;border:1px solid #f2d3c6;background:var(--accent-soft);
+  color:var(--accent-deep);font-size:10.5px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;letter-spacing:0;white-space:nowrap;
+}
+.suno-btn:active{background:#fbe2d7}
+.dl-track{position:absolute;left:16px;right:16px;bottom:4px;height:3px;border-radius:2px;background:#efe8df;overflow:hidden}
+.dl-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7b47c,#e86a45);border-radius:2px;transition:width .25s ease}
+
+/* ---------- 자동 생성 ---------- */
+.st-pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:0;white-space:nowrap}
+.st-pill.queued{background:#e9f0fb;color:#3560a8}
+.st-pill.generated{background:#e7f5ed;color:#2d7c53}
+.st-pill.error{background:#fdeceb;color:#bf4238}
+.auto-btn{
+  height:34px;padding:0 12px;border-radius:10px;border:1px solid #d8e2f5;background:#eef4ff;color:#2f5aa6;
+  font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;
+}
+.auto-btn:active{background:#e2ecfd}
+.auto-btn.ghost{border-color:var(--line);background:#fff;color:var(--ink2)}
+.suno-link{
+  height:34px;padding:0 12px;border-radius:10px;border:1px solid #cfe6d8;background:#eef8f1;color:#2d7c53;
+  font-size:11.5px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;letter-spacing:-.2px;white-space:nowrap;
+}
+.sc-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2)}
+.auto-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}
+.auto-hint{font-size:11px;color:var(--ink3)}
+
 /* ---------- toast ---------- */
 #toast{
   position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:80;max-width:86vw;
@@ -323,7 +373,10 @@ input[type=range]{flex:1 1 auto;min-width:0;height:34px;accent-color:var(--accen
           <p>가사 → 수노 → 영상 → 업로드</p>
         </div>
       </div>
-      <button class="icon-btn" id="btn-settings" aria-label="설정과 백업">⚙️</button>
+      <div class="topbar-right">
+        <span class="sync-badge" id="sync-badge" aria-live="polite">⏳ 동기화 중</span>
+        <button class="icon-btn" id="btn-settings" aria-label="설정과 백업">⚙️</button>
+      </div>
     </header>
 
     <div class="toolbar">
@@ -332,6 +385,18 @@ input[type=range]{flex:1 1 auto;min-width:0;height:34px;accent-color:var(--accen
         <span class="mag">🔍</span>
         <input id="search" type="search" placeholder="제목·가사 검색" autocomplete="off" enterkeyhint="search">
       </div>
+    </div>
+
+    <div class="dlbar">
+      <span class="dl-title">이번 달 다운로드</span>
+      <div class="dl-stepper">
+        <button type="button" id="btn-dl-sub" aria-label="다운로드 기록 1곡 빼기">−</button>
+        <span class="dl-count"><b id="dl-count">0</b><span class="dl-sep">/</span><span id="dl-limit">20</span>곡</span>
+        <button type="button" class="add" id="btn-dl-add" aria-label="수노에서 받은 곡 1곡 더하기">+1</button>
+      </div>
+      <button type="button" class="plan-pill" id="btn-plan" aria-label="수노 플랜 바꾸기">Pro 20</button>
+      <a class="suno-btn" id="btn-suno-open" href="https://suno.com/create" target="_blank" rel="noopener">🎧 수노 열기</a>
+      <i class="dl-track"><i class="dl-fill" id="dl-fill"></i></i>
     </div>
 
     <nav class="filters" id="filters" aria-label="단계 필터"></nav>
@@ -353,6 +418,7 @@ input[type=range]{flex:1 1 auto;min-width:0;height:34px;accent-color:var(--accen
         <span class="updated" id="d-updated"></span>
       </div>
       <div class="stage-picker" id="stage-picker"></div>
+      <div class="auto-row" id="auto-row"></div>
       <div class="progress"><i id="d-progress"></i></div>
     </div>
 
@@ -568,6 +634,17 @@ const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp
 const clone = o => JSON.parse(JSON.stringify(o));
 const uid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
+/* ---------- 클라우드 동기화 설정 (Cloudflare Worker + KV) ---------- */
+const SYNC_URL = 'https://suno-studio-sync.dudghks1210.workers.dev';
+const SYNC_KEY = 'sk_UqH4huK-6BR2uWOtiVb6ENAoaKbUeP0efCs0z8M5xFY';
+const SYNC_TIMEOUT = 9000;
+const POLL_MS = 60000;
+const sync = {
+  state: 'idle', busy: false, pendingPush: false,
+  pushTimer: null, retryTimer: null, pollTimer: null, lastOk: 0
+};
+const STATUS_LABEL = { queued: '🤖 자동 생성 대기', generated: '🎵 수노 생성 완료', error: '⚠️ 생성 실패' };
+
 const STAGES = [
   { label: '가사/기획' },
   { label: '수노 생성' },
@@ -771,7 +848,7 @@ function sampleSongs() {
 }
 
 /* ---------- 상태 ---------- */
-let DB = { version: 1, songs: [], savedAt: null };
+let DB = { version: 2, songs: [], meta: {}, savedAt: null };
 const ui = { view: 'board', filter: 'all', q: '', songId: null, step: 0 };
 let newTheme = '생활습관';
 let saveTimer = null;
@@ -782,6 +859,7 @@ function cur() { return DB.songs.find(s => s.id === ui.songId) || null; }
 
 function normalizeSong(raw) {
   if (!raw || typeof raw !== 'object') return null;
+  const autoSt = String(raw.status == null ? '' : raw.status);
   const title = String(raw.title == null ? '' : raw.title).trim();
   if (!title) return null;
   const stage = Math.max(0, Math.min(3, Number(raw.stage) || 0));
@@ -817,6 +895,11 @@ function normalizeSong(raw) {
       tags: String(yt.tags == null ? '' : yt.tags)
     },
     checks: { paid: !!ck.paid, unlisted: !!ck.unlisted, kids: !!ck.kids, publish: !!ck.publish },
+    status: (autoSt === 'queued' || autoSt === 'generated' || autoSt === 'error') ? autoSt : '',
+    sunoUrls: Array.isArray(raw.sunoUrls) ? raw.sunoUrls.map(String).filter(Boolean).slice(0, 5) : [],
+    queuedAt: Number(raw.queuedAt) || 0,
+    generatedAt: raw.generatedAt ? String(raw.generatedAt) : '',
+    error: raw.error ? String(raw.error) : '',
     createdAt: Number(raw.createdAt) || Date.now(),
     updatedAt: Number(raw.updatedAt) || Date.now()
   };
@@ -830,18 +913,20 @@ function makeSong(title, theme) {
     video: { ratio: '16:9', art: 'clay', character: '', scene: '', motion: '', loop: true },
     youtube: { title: '', desc: '', tags: '' },
     checks: { paid: false, unlisted: false, kids: false, publish: false },
+    status: '', sunoUrls: [], queuedAt: 0, generatedAt: '', error: '',
     createdAt: now, updatedAt: now
   };
 }
 
 /* ---------- 저장 ---------- */
-function save() {
+function save(silent) {
   DB.savedAt = Date.now();
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(DB));
   } catch (e) {
     if (!storageWarned) { storageWarned = true; toast('이 브라우저에서는 자동 저장이 안 돼요 · JSON으로 백업해 주세요'); }
   }
+  if (silent !== true) queuePush();
 }
 function saveSoon() {
   clearTimeout(saveTimer);
@@ -853,13 +938,259 @@ function load() {
     if (raw) {
       const d = JSON.parse(raw);
       if (d && Array.isArray(d.songs)) {
-        DB = { version: 1, songs: d.songs.map(normalizeSong).filter(Boolean), savedAt: Number(d.savedAt) || null };
+        DB = {
+          version: 2,
+          songs: d.songs.map(normalizeSong).filter(Boolean),
+          meta: normalizeMeta(d.meta),
+          savedAt: Number(d.savedAt) || null
+        };
         return;
       }
     }
   } catch (e) { /* 깨진 저장값은 샘플로 대체 */ }
-  DB = { version: 1, songs: sampleSongs(), savedAt: null };
+  DB = { version: 2, songs: sampleSongs(), meta: normalizeMeta(null), savedAt: null };
+  save(true);
+}
+
+/* ---------- 이번 달 다운로드 카운터 ---------- */
+function currentMonth() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+}
+function normalizeMeta(raw) {
+  const m = raw && typeof raw === 'object' ? raw : {};
+  const month = currentMonth();
+  let dlMonth = typeof m.dlMonth === 'string' && /^\d{4}-\d{2}$/.test(m.dlMonth) ? m.dlMonth : month;
+  let dlCount = Math.max(0, Math.min(999, Math.round(Number(m.dlCount) || 0)));
+  if (dlMonth !== month) { dlMonth = month; dlCount = 0; }
+  const del = (m.deleted && typeof m.deleted === 'object' && !Array.isArray(m.deleted)) ? m.deleted : {};
+  const ids = Object.keys(del).sort(function (a, b) { return (Number(del[b]) || 0) - (Number(del[a]) || 0); }).slice(0, 60);
+  const deleted = {};
+  ids.forEach(function (k) { const v = Number(del[k]) || 0; if (v) deleted[k] = v; });
+  return {
+    plan: m.plan === 'premier' ? 'premier' : 'pro',
+    dlMonth: dlMonth,
+    dlCount: dlCount,
+    deleted: deleted,
+    updatedAt: Number(m.updatedAt) || 0
+  };
+}
+function dlLimit() { return DB.meta.plan === 'premier' ? 60 : 20; }
+function touchMeta() { DB.meta.updatedAt = Date.now(); }
+function addTombstone(id) {
+  if (!id) return;
+  DB.meta.deleted = DB.meta.deleted || {};
+  DB.meta.deleted[id] = Date.now();
+  const keys = Object.keys(DB.meta.deleted).sort(function (a, b) { return (DB.meta.deleted[b] || 0) - (DB.meta.deleted[a] || 0); });
+  keys.slice(60).forEach(function (k) { delete DB.meta.deleted[k]; });
+  touchMeta();
+}
+function renderDownloads() {
+  const el = $('#dl-count');
+  if (!el) return;
+  const n = Math.max(0, Number(DB.meta.dlCount) || 0);
+  const lim = dlLimit();
+  el.textContent = n;
+  $('#dl-limit').textContent = lim;
+  const plan = $('#btn-plan');
+  plan.textContent = DB.meta.plan === 'premier' ? 'Premier 60' : 'Pro 20';
+  plan.classList.toggle('premier', DB.meta.plan === 'premier');
+  const fill = $('#dl-fill');
+  fill.style.width = Math.min(100, Math.round(n / lim * 100)) + '%';
+  fill.style.background = n >= lim ? 'linear-gradient(90deg,#e88a6a,#c94f2a)' : '';
+}
+function changeDownloads(delta) {
+  const lim = dlLimit();
+  const cur0 = Math.max(0, Number(DB.meta.dlCount) || 0);
+  if (delta > 0 && cur0 >= lim) {
+    toast('이번 달 ' + lim + '곡을 다 채웠어요 · 플랜을 바꾸면 한도가 늘어나요');
+    return;
+  }
+  DB.meta.dlCount = Math.max(0, Math.min(999, cur0 + delta));
+  touchMeta();
   save();
+  renderDownloads();
+  if (DB.meta.dlCount >= lim) toast('이번 달 ' + lim + '곡을 다 채웠어요');
+  else toast('이번 달 다운로드 ' + DB.meta.dlCount + ' / ' + lim + '곡');
+}
+function togglePlan() {
+  DB.meta.plan = DB.meta.plan === 'premier' ? 'pro' : 'premier';
+  touchMeta();
+  save();
+  renderDownloads();
+  toast(DB.meta.plan === 'premier' ? 'Premier · 한 달 60곡 기준으로 바꿨어요' : 'Pro · 한 달 20곡 기준으로 바꿨어요');
+}
+
+/* ---------- 클라우드 동기화 엔진 ---------- */
+function syncLabel(state) {
+  return state === 'syncing' ? '⏳ 동기화 중'
+    : state === 'ok' ? '☁️ 동기화됨'
+    : state === 'error' ? '⚠️ 동기화 실패'
+    : '오프라인';
+}
+function setSyncState(state) {
+  sync.state = state;
+  if (state === 'ok') sync.lastOk = Date.now();
+  const el = $('#sync-badge');
+  if (!el) return;
+  el.textContent = syncLabel(state);
+  el.className = 'sync-badge' + (state === 'syncing' ? ' syncing' : state === 'offline' ? ' offline' : state === 'error' ? ' error' : '');
+  el.setAttribute('aria-label', '클라우드 동기화 상태: ' + syncLabel(state));
+}
+function apiFetch(path, opts) {
+  opts = opts || {};
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, SYNC_TIMEOUT);
+  return fetch(SYNC_URL + path, {
+    method: opts.method || 'GET',
+    headers: { 'x-studio-key': SYNC_KEY, 'Content-Type': 'application/json' },
+    body: opts.body,
+    signal: ctrl.signal,
+    cache: 'no-store'
+  }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).finally(function () { clearTimeout(timer); });
+}
+function tombMerge(a, b) {
+  const out = {};
+  [a, b].forEach(function (m) {
+    if (!m || typeof m !== 'object') return;
+    Object.keys(m).forEach(function (k) {
+      const v = Number(m[k]) || 0;
+      if (v > (out[k] || 0)) out[k] = v;
+    });
+  });
+  return out;
+}
+function mergeSongs(serverSongs, localSongs, deleted) {
+  const out = new Map();
+  (localSongs || []).concat(serverSongs || []).forEach(function (s) {
+    if (!s || !s.id) return;
+    const up = Number(s.updatedAt) || 0;
+    if ((Number(deleted[s.id]) || 0) >= up) return;
+    const prev = out.get(s.id);
+    if (!prev || up >= (Number(prev.updatedAt) || 0)) out.set(s.id, s);
+  });
+  return Array.from(out.values());
+}
+function mergeMeta(serverMeta, localMeta) {
+  const s = serverMeta && typeof serverMeta === 'object' ? serverMeta : {};
+  const l = localMeta && typeof localMeta === 'object' ? localMeta : {};
+  const localNewer = (Number(l.updatedAt) || 0) > (Number(s.updatedAt) || 0);
+  const m = normalizeMeta(localNewer ? l : s);
+  m.deleted = tombMerge(s.deleted, l.deleted);
+  m.updatedAt = Math.max(Number(s.updatedAt) || 0, Number(l.updatedAt) || 0);
+  return m;
+}
+function songSig(arr) {
+  return (arr || []).map(function (s) {
+    return s.id + ':' + (Number(s.updatedAt) || 0) + ':' + (s.status || '');
+  }).sort().join('|');
+}
+function metaSig(m) {
+  const d = (m && m.deleted) || {};
+  return JSON.stringify([
+    m && m.plan, m && m.dlMonth, Number(m && m.dlCount) || 0, Number(m && m.updatedAt) || 0,
+    Object.keys(d).sort().map(function (k) { return k + '=' + d[k]; }).join(',')
+  ]);
+}
+function refreshViews() {
+  renderBoard();
+  renderDownloads();
+  if ($('#view-detail').classList.contains('active')) {
+    const s = cur();
+    if (!s) { leaveDetailNow(); return; }
+    $('#d-updated').textContent = '최근 수정 ' + timeAgo(s.updatedAt);
+    renderAutoRow();
+    renderStagePicker();
+    renderProgress();
+  }
+}
+async function syncNow(reason) {
+  if (sync.busy) { sync.pendingPush = true; return; }
+  sync.busy = true;
+  setSyncState('syncing');
+  let ok = true;
+  try {
+    const srv = await apiFetch('/songs');
+    const serverSongs = Array.isArray(srv.songs) ? srv.songs : [];
+    const serverMeta = srv.meta || {};
+    const emptyServer = !serverSongs.length && !srv.updatedAt;
+    if (emptyServer) {
+      /* 서버가 비어 있으면 이 기기의 곡을 올린다 */
+      await apiFetch('/songs', { method: 'PUT', body: JSON.stringify({ songs: DB.songs, meta: DB.meta }) });
+    } else {
+      const deleted = tombMerge(serverMeta.deleted, DB.meta.deleted);
+      const merged = mergeSongs(serverSongs, DB.songs, deleted)
+        .map(normalizeSong).filter(Boolean)
+        .sort(function (a, b) { return b.createdAt - a.createdAt; });
+      const meta = mergeMeta(serverMeta, DB.meta);
+      meta.deleted = deleted;
+      const changed = songSig(merged) !== songSig(serverSongs) || metaSig(meta) !== metaSig(normalizeMeta(serverMeta));
+      DB.songs = merged;
+      DB.meta = meta;
+      save(true);
+      if (changed) {
+        await apiFetch('/songs', { method: 'PUT', body: JSON.stringify({ songs: DB.songs, meta: DB.meta }) });
+      }
+      refreshViews();
+    }
+  } catch (e) {
+    ok = false;
+    setSyncState('offline');
+  }
+  sync.busy = false;
+  if (ok) {
+    setSyncState('ok');
+    if (sync.pendingPush) { sync.pendingPush = false; pushNow('pending'); }
+  } else if (navigator.onLine !== false) {
+    clearTimeout(sync.retryTimer);
+    sync.retryTimer = setTimeout(function () { syncNow('retry'); }, 20000);
+  }
+}
+async function pushNow(reason) {
+  clearTimeout(sync.pushTimer);
+  sync.pushTimer = null;
+  if (sync.busy) { sync.pendingPush = true; return; }
+  sync.busy = true;
+  setSyncState('syncing');
+  let ok = true;
+  try {
+    await apiFetch('/songs', { method: 'PUT', body: JSON.stringify({ songs: DB.songs, meta: DB.meta }) });
+  } catch (e) { ok = false; }
+  sync.busy = false;
+  if (ok) {
+    setSyncState('ok');
+    if (sync.pendingPush) { sync.pendingPush = false; pushNow('pending'); }
+  } else {
+    setSyncState('offline');
+    sync.pendingPush = true;
+    clearTimeout(sync.retryTimer);
+    sync.retryTimer = setTimeout(function () {
+      if (document.visibilityState === 'visible') pushNow('retry');
+    }, 20000);
+  }
+}
+function queuePush(immediate) {
+  clearTimeout(sync.pushTimer);
+  if (immediate === true) {
+    sync.pushTimer = null;
+    pushNow('now');
+    return;
+  }
+  sync.pushTimer = setTimeout(function () {
+    sync.pushTimer = null;
+    pushNow('debounce');
+  }, 1500);
+}
+function startPolling() {
+  clearInterval(sync.pollTimer);
+  sync.pollTimer = setInterval(function () {
+    if (document.visibilityState !== 'visible') return;
+    if (sync.busy || sync.pushTimer) return;
+    syncNow('poll');
+  }, POLL_MS);
 }
 
 /* ---------- 토스트 ---------- */
@@ -902,13 +1233,21 @@ function visibleSongs() {
 function cardHTML(s) {
   const preview = firstLyricLine(s.lyrics) || '가사를 아직 안 썼어요';
   const dots = [0,1,2,3].map(i => '<i class="dot' + (i <= s.stage ? ' on' : '') + '"></i>').join('');
-  return '<article class="song-card" data-open="' + s.id + '" role="button" tabindex="0" aria-label="' + esc(s.title) + ' 열기">' +
-    '<div class="sc-top"><span class="tag">' + esc(s.theme) + '</span>' +
+  const st = s.status || '';
+  const pill = st ? '<span class="st-pill ' + st + '">' + STATUS_LABEL[st] + '</span>' : '';
+  const url = (s.sunoUrls && s.sunoUrls[0]) || '';
+  let actions = st === 'queued'
+    ? '<button type="button" class="auto-btn ghost" data-auto-cancel="' + esc(s.id) + '">⏳ 대기 취소</button>'
+    : '<button type="button" class="auto-btn" data-auto="' + esc(s.id) + '">🤖 자동 생성 요청</button>';
+  if (url) actions += '<a class="suno-link" href="' + esc(url) + '" target="_blank" rel="noopener">🎧 수노에서 듣기</a>';
+  return '<article class="song-card" data-open="' + esc(s.id) + '" role="button" tabindex="0" aria-label="' + esc(s.title) + ' 열기">' +
+    '<div class="sc-top"><span class="tag">' + esc(s.theme) + '</span>' + pill +
     '<span class="badge s' + s.stage + '">' + STAGES[s.stage].label + '</span></div>' +
     '<h2 class="sc-title">' + esc(s.title) + '</h2>' +
     '<p class="sc-preview">' + esc(preview) + '</p>' +
     '<div class="sc-bottom"><span class="dots">' + dots + '</span>' +
     '<span class="check-count">안전 체크 ' + optionalCount(s) + '/4</span></div>' +
+    '<div class="sc-actions">' + actions + '</div>' +
     '</article>';
 }
 
@@ -931,7 +1270,10 @@ function renderBoard() {
   } else if (ui.filter !== 'all') {
     $('#statline').textContent = STAGES[Number(ui.filter)].label + ' 단계 ' + list.length + '곡';
   } else {
-    $('#statline').textContent = '동요 ' + songs.length + '곡 · 업로드 완료 ' + cnt['3'] + '곡 · 마지막 저장 ' + (DB.savedAt ? timeAgo(DB.savedAt) : '아직');
+    const queued = songs.filter(s => s.status === 'queued').length;
+    $('#statline').textContent = '동요 ' + songs.length + '곡 · 업로드 완료 ' + cnt['3'] + '곡' +
+      (queued ? ' · 🤖 대기 ' + queued + '곡' : '') +
+      ' · 마지막 저장 ' + (DB.savedAt ? timeAgo(DB.savedAt) : '아직');
   }
 
   if (!list.length) {
@@ -982,6 +1324,7 @@ function fillDetail() {
   $('#d-theme').innerHTML = THEMES.map(t => '<option value="' + t.name + '"' + (t.name === s.theme ? ' selected' : '') + '>' + t.name + '</option>').join('');
   $('#d-updated').textContent = '최근 수정 ' + timeAgo(s.updatedAt);
   renderStagePicker();
+  renderAutoRow();
   renderProgress();
   renderTagChips();
   renderStyleChips();
@@ -1020,6 +1363,42 @@ function renderStagePicker() {
   $('#stage-picker').innerHTML = STAGES.map((st, i) =>
     '<button class="' + (s.stage === i ? 'on' : '') + '" data-stage="' + i + '" aria-pressed="' + (s.stage === i) + '">' + st.label + '</button>'
   ).join('');
+}
+function renderAutoRow() {
+  const s = cur(), box = $('#auto-row');
+  if (!s || !box) return;
+  const st = s.status || '';
+  const url = (s.sunoUrls && s.sunoUrls[0]) || '';
+  let h = '';
+  if (st) h += '<span class="st-pill ' + st + '">' + STATUS_LABEL[st] + '</span>';
+  if (st === 'queued') h += '<button type="button" class="auto-btn ghost" data-auto-cancel="' + esc(s.id) + '">요청 취소</button>';
+  else h += '<button type="button" class="auto-btn" data-auto="' + esc(s.id) + '">🤖 자동 생성 요청</button>';
+  if (url) h += '<a class="suno-link" href="' + esc(url) + '" target="_blank" rel="noopener">🎧 수노에서 듣기</a>';
+  if (st === 'generated' && !url) h += '<span class="auto-hint">결과 링크 기다리는 중</span>';
+  box.innerHTML = h;
+}
+function requestAuto(id) {
+  const s = DB.songs.find(x => x.id === id);
+  if (!s) return;
+  if (s.status === 'queued') { toast('이미 자동 생성 대기에 올라가 있어요'); return; }
+  s.status = 'queued';
+  s.queuedAt = Date.now();
+  s.updatedAt = Date.now();
+  s.error = '';
+  save(true);
+  refreshViews();
+  queuePush(true);
+  toast('자동 생성을 요청했어요 · 대기열에 올렸어요');
+}
+function cancelAuto(id) {
+  const s = DB.songs.find(x => x.id === id);
+  if (!s || s.status !== 'queued') return;
+  s.status = '';
+  s.queuedAt = 0;
+  s.updatedAt = Date.now();
+  save();
+  refreshViews();
+  toast('자동 생성 요청을 취소했어요');
 }
 function showStep(n) {
   ui.step = n;
@@ -1366,9 +1745,15 @@ function importFile(file) {
       if (!songs.length) throw new Error('empty');
       const ok = window.confirm('현재 ' + DB.songs.length + '곡을 백업 파일의 ' + songs.length + '곡으로 바꿀까요?');
       if (!ok) return;
-      DB = { version: 1, songs: songs, savedAt: Date.now() };
+      DB = {
+        version: 2,
+        songs: songs,
+        meta: normalizeMeta(Object.assign({}, DB.meta, d.meta || {}, { updatedAt: Date.now() })),
+        savedAt: Date.now()
+      };
       save();
       renderBoard();
+      renderDownloads();
       renderDataLine();
       closeSheets();
       toast(songs.length + '곡을 불러왔어요');
@@ -1397,6 +1782,13 @@ function wire() {
   $('#song-list').addEventListener('click', function (e) {
     if (e.target.closest('[data-new]')) { openNewSheet(); return; }
     if (e.target.closest('[data-clear-filter]')) { ui.q = ''; $('#search').value = ''; renderBoard(); return; }
+    const auto = e.target.closest('[data-auto],[data-auto-cancel]');
+    if (auto) {
+      if (auto.dataset.auto) requestAuto(auto.dataset.auto);
+      else cancelAuto(auto.dataset.autoCancel);
+      return;
+    }
+    if (e.target.closest('a[href]')) return;
     const card = e.target.closest('[data-open]');
     if (card) openSong(card.dataset.open);
   });
@@ -1448,9 +1840,11 @@ function wire() {
   detail.addEventListener('click', function (e) {
     const s = cur();
     if (!s) return;
-    const el = e.target.closest('[data-step],[data-stage],[data-tag],[data-preset],[data-inst],[data-voc],[data-mood],[data-bpm],[data-ratio],[data-art],[data-char],[data-scene],[data-motion],[data-check],[data-copy],[data-goto],[data-finish]');
+    const el = e.target.closest('[data-step],[data-stage],[data-tag],[data-preset],[data-inst],[data-voc],[data-mood],[data-bpm],[data-ratio],[data-art],[data-char],[data-scene],[data-motion],[data-check],[data-copy],[data-goto],[data-finish],[data-auto],[data-auto-cancel]');
     if (!el) return;
     const d = el.dataset;
+    if (d.auto) { requestAuto(d.auto); return; }
+    if (d.autoCancel) { cancelAuto(d.autoCancel); return; }
     if (d.step != null) { showStep(Number(d.step)); return; }
     if (d.stage != null) {
       s.stage = Number(d.stage);
@@ -1614,6 +2008,7 @@ function wire() {
   $('#btn-delete').addEventListener('click', function () {
     const s = cur(); if (!s) return;
     if (!window.confirm('“' + s.title + '” 곡을 지울까요? 되돌릴 수 없어요.')) return;
+    addTombstone(s.id);
     DB.songs = DB.songs.filter(x => x.id !== s.id);
     save();
     closeSheets();
@@ -1624,6 +2019,9 @@ function wire() {
 
   /* 설정/백업 */
   $('#btn-export').addEventListener('click', exportJson);
+  $('#btn-dl-add').addEventListener('click', function () { changeDownloads(1); });
+  $('#btn-dl-sub').addEventListener('click', function () { changeDownloads(-1); });
+  $('#btn-plan').addEventListener('click', togglePlan);
   $('#btn-import').addEventListener('click', function () { $('#import-file').click(); });
   $('#import-file').addEventListener('change', function (e) {
     const f = e.target.files && e.target.files[0];
@@ -1663,11 +2061,29 @@ if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
 }
 
 /* ---------- 시작 ---------- */
+function wireSync() {
+  window.addEventListener('online', function () {
+    setSyncState('syncing');
+    syncNow('online');
+  });
+  window.addEventListener('offline', function () { setSyncState('offline'); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    if (sync.busy || sync.pushTimer) return;
+    if (navigator.onLine === false) return;
+    if (Date.now() - sync.lastOk > 30000) syncNow('visible');
+  });
+}
 function init() {
   load();
   history.replaceState({ v: 'board' }, '');
   wire();
   renderBoard();
+  renderDownloads();
+  wireSync();
+  setSyncState(navigator.onLine === false ? 'offline' : 'syncing');
+  if (navigator.onLine !== false) syncNow('boot');
+  startPolling();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

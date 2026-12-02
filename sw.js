@@ -1,5 +1,5 @@
 /* 수노 동요 스튜디오 — 오프라인 캐시 서비스 워커 */
-const CACHE = 'suno-kids-studio-v1';
+const CACHE = 'suno-kids-studio-v2';
 const ASSETS = [
   './',
   './index.html',

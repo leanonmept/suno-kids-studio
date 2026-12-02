@@ -29,9 +29,35 @@
 
 ## 데이터
 
-- 곡은 **이 기기의 localStorage**(키 `suno-kids-studio-v1`)에 자동 저장됩니다.
+- 곡은 **이 기기의 localStorage**(키 `suno-kids-studio-v1`)에 자동 저장되고, 동시에 **클라우드(Cloudflare KV)** 로 자동 동기화됩니다.
+  상단 배지가 `☁️ 동기화됨` / `⏳ 동기화 중` / `오프라인` 을 알려 줘요. 서버가 비어 있으면 이 기기의 곡을 올리고,
+  서버에 곡이 있으면 곡마다 최신 `updatedAt` 을 기준으로 합쳐요. 오프라인이어도 localStorage 로 그대로 동작합니다.
 - 폰을 바꾸거나 브라우저 데이터를 지우기 전에 **⚙️ → JSON 내보내기**로 백업하세요. `JSON 가져오기`로 복원됩니다.
-- 서버로 전송되는 데이터는 없습니다.
+
+## 자동 생성 대기열 (2026-12-02)
+
+| 기능 | 설명 |
+|---|---|
+| `🤖 자동 생성 요청` | 카드·곡 화면에서 누르면 상태가 `queued`(자동 생성 대기)로 바뀌고 즉시 서버에 저장돼요 |
+| `🎵 수노 생성 완료` | 서버가 결과를 받으면(`sunoUrls`) 카드에 `🎧 수노에서 듣기` 링크가 붙어요 |
+| `⏳ 대기 취소` | 잘못 눌렀을 때 대기열에서 빼요 |
+| 이번 달 다운로드 | `Pro 20` / `Premier 60` 기준으로 `+1`·`−` 로 직접 기록해요 |
+
+## 동기화 서버 (Cloudflare Worker + KV)
+
+| 항목 | 값 |
+|---|---|
+| Worker | `https://suno-studio-sync.dudghks1210.workers.dev` (이름 `suno-studio-sync`) |
+| 저장소 | KV 네임스페이스 `SUNO_STUDIO_KV` (`ac94fbd73d3340c989b2a768f3a9856a`), 키 `songs` |
+| 인증 | `x-studio-key` 헤더 = Worker 시크릿 `STUDIO_KEY` (앱에 내장) |
+
+- `GET /health` → `{ok:true, service:"suno-studio-sync"}` (공개)
+- `GET /songs` → `{songs, meta, updatedAt}`
+- `PUT /songs` `{songs, meta}` → `{ok:true, updatedAt}`
+- `GET /queue` → `{pendingCount, songs}` — `status === "queued"` 인 곡만
+- `POST /songs/:id/result` `{status:"generated"|"error", sunoUrls, generatedAt, error}` → 해당 곡 상태 갱신
+
+기존 `teamhub-push` Worker·KV와는 완전히 별개입니다.
 
 ## 배포 (GitHub Pages)
 
